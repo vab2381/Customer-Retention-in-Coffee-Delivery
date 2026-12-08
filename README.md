@@ -1,6 +1,6 @@
 # Churn prediction for a coffee delivery service
 
-[Русская версия](README_RU.md) · [Full Russian notebook](coffee_delivery_churn_RU.ipynb) · [English overview](coffee_delivery_churn_EN.ipynb)
+[Русская версия](README_RU.md) · [Full Russian notebook](coffee_delivery_churn_RU.ipynb) · [English notebook](coffee_delivery_churn_EN.ipynb)
 
 ## Business problem
 
