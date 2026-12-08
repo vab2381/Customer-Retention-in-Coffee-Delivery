@@ -1,6 +1,6 @@
-# Coffee Delivery Churn Prediction
+# Customer Retention in Coffee Delivery
 
-[Русская версия](README_RU.md)
+[Русская версия](README_RU.md) · [**Open the notebook**](coffee_delivery_churn_EN.ipynb)
 
 ## Business objective
 
@@ -19,6 +19,10 @@ The final logistic regression uses a reduced engineered feature set, regularizat
 | Recall | 0.4444 |
 
 At the notebook's operating point, nearly nine in ten flagged customers belonged to the churn class. The model found fewer than half of all test-set churn cases, an important consideration when planning campaign coverage.
+
+The notebooks include original saved results. Selected outputs that expose individual records or private environment details are omitted.
+
+![Correlations among customer behavior features](results.png)
 
 ## Data and evaluation design
 
@@ -39,5 +43,3 @@ The score supports prioritization. A campaign threshold depends on available con
 ## Project materials
 
 - [Analysis notebook](coffee_delivery_churn_EN.ipynb)
-
-Public notebooks contain the calculation code. Summary results are reported above. Saved outputs and attachments are omitted from these copies.
