@@ -1,45 +1,38 @@
-# Customer Retention in Coffee Delivery
+# Churn prediction for a coffee delivery service
 
-[Русская версия](README_RU.md) · [**Full analysis in Russian**](coffee_delivery_churn_RU.ipynb) · [English notebook overview](coffee_delivery_churn_EN.ipynb)
+[Русская версия](README_RU.md) · [Full Russian notebook](coffee_delivery_churn_RU.ipynb) · [English overview](coffee_delivery_churn_EN.ipynb)
 
-## Business objective
+## Business problem
 
-The project ranks coffee delivery customers by churn risk to prioritize retention outreach. The model uses activity, spending, and service experience. With relatively few churn cases, both the reliability of the contact list and the share of churners it captures matter. **PR-AUC** is the main model-selection metric.
+Prioritize customers for a limited-capacity retention campaign at a coffee delivery service.
 
-## Held-out result
+## Machine learning formulation
 
-The final logistic regression uses a reduced engineered feature set, regularization parameter **C = 0.1**, and uniform class weights in the chosen configuration.
+Binary classification at the client level. About 6% of customers have the churn label. Compare models by PR-AUC (Average Precision in code), and use precision and recall to understand the operating point.
 
-| Metric | Result |
-| --- | ---: |
-| PR-AUC | **0.7042** |
-| ROC-AUC | 0.9229 |
-| F1 | 0.5895 |
-| Precision | 0.8750 |
-| Recall | 0.4444 |
+## Data and preparation
 
-At the notebook's operating point, nearly nine in ten flagged customers belonged to the churn class. The model found fewer than half of all test-set churn cases, an important consideration when planning campaign coverage.
-
-The notebooks include original saved results. Selected outputs that expose individual records or private environment details are omitted.
-
-![Correlations among customer behavior features](results.png)
-
-## Data and evaluation design
-
-Each observation represents one app user. The data describe activity, orders, spending, service ratings, and preferences. EDA covers missing values, distributions and outliers, including unusually active users. The technical user identifier is excluded from the feature set. The split allocates **80% to training** and **20% to the held-out test**. Feature selection and regularization tuning take place during development.
+The feature table covers 10,450 customers with four weeks of order, spending, preference, app usage, and review signals. The notebook checks missing values, skewed amounts, high-cardinality categories, and correlated features. The customer ID is excluded. A pipeline applies preprocessing and feature generation inside an 80/20 stratified evaluation design.
 
 ## Experiments
 
-1. **Logistic regression baseline.** A preprocessing pipeline establishes ranking performance with an imbalanced target. Accuracy is reported alongside metrics that describe positive-class performance.
-2. **Feature engineering.** Four new variables describe spending dynamics, basket composition, and customer experience. The full set is then compared with a reduced set that omits some preference and technical categories.
-3. **Tuning and final check.** Regression parameters are chosen by PR-AUC. The selected pipeline is fitted and assessed on the held-out test. The source notebook also checks that metrics match after loading the serialized pipeline.
+1. DummyClassifier and basic logistic regression achieved cross-validated PR-AUC of 0.0602 and 0.6517 respectively.
+2. Four engineered features raised PR-AUC only to 0.6520 with all input fields. Removing selected context and taste features raised it to 0.6582.
+3. Tuned C and class weights. The best cross-validated PR-AUC of 0.6748 used C=0.1 and no reweighting. Class weighting improved recall while reducing precision and PR-AUC.
+4. Fit the final pipeline on the training split, tested on the holdout, and verified identical metrics after saving and reloading with joblib.
 
-## Interpretation
+## Results
 
-The score supports prioritization. A campaign threshold depends on available contact capacity and cost. Measuring retention value would require a separate intervention with observed outcomes for contacted and comparison groups. Source data and the serialized model are excluded.
+| Held-out metric | Value |
+| --- | ---: |
+| PR-AUC | 0.7042 |
+| ROC-AUC | 0.9229 |
+| Precision | 0.8750 |
+| Recall | 0.4444 |
+| F1 | 0.5895 |
 
-**Tools.** pandas, scikit-learn, Matplotlib, seaborn, and joblib.
+At the reported cutoff, 88% of flagged customers belong to the positive class, and the model finds 44% of all observed churn cases.
 
-## Project materials
+## Practical conclusions and reproduction
 
-- [English notebook overview](coffee_delivery_churn_EN.ipynb)
+Use the risk score to order the contact list. Select a cutoff or list size for the campaign budget and validate it on a more recent cohort. Use a control group to estimate incremental retention. To reproduce, supply the CSV schema described in the notebook and install pandas, scikit-learn, and joblib. The final cells create and reload `coffee_churn_pipeline.joblib`. The input data and trained artifact are excluded.
