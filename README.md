@@ -1,6 +1,6 @@
 # Customer Retention in Coffee Delivery
 
-[Русская версия](README_RU.md) · [**Open the notebook**](coffee_delivery_churn_EN.ipynb)
+[Русская версия](README_RU.md) · [**Full analysis in Russian**](coffee_delivery_churn_RU.ipynb) · [English notebook overview](coffee_delivery_churn_EN.ipynb)
 
 ## Business objective
 
