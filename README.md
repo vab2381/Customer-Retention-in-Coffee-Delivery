@@ -42,4 +42,4 @@ The score supports prioritization. A campaign threshold depends on available con
 
 ## Project materials
 
-- [Analysis notebook](coffee_delivery_churn_EN.ipynb)
+- [English notebook overview](coffee_delivery_churn_EN.ipynb)
